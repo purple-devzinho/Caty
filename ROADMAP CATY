@@ -1,0 +1,211 @@
+
+Roadmap de ferramentas
+
+Editores e ambientes de desenvolvimento
+
+- VS Code Extension — v4.0
+  - Realce de sintaxe
+  - Autocompletar
+  - Integração com debugger
+  - Execução em tempo real
+- Plugin Vim/Neovim — v4.0
+- Plugin IntelliJ — v4.1
+- Online Playground — v4.1
+
+Ferramentas CLI planejadas
+
+- "caty format" — formatação automática
+- "caty lint" — análise estática
+- "caty test" — framework de testes
+- "caty benchmark" — profiling
+- "caty docs" — geração de documentação
+
+Gerenciador de pacotes
+
+- CatyHub — registro de pacotes, planejado para v4.2
+- "caty install" — instalação de módulos
+- "caty init" — criação de estrutura de projetos
+
+Roadmap de documentação
+
+Q3 2026
+
+- Guia básico
+- Sintaxe rápida
+- Arquitetura
+- Tutorial interativo
+
+Q4 2026
+
+- Livro CATY: Forjando Consciência
+- Vídeo tutorial no YouTube
+- Workshop online
+- Comunidade Discord
+
+Q1 2027
+
+- Referência completa da API
+- Cookbook de exemplos
+- Estudos de caso
+- Dissertação técnica
+
+Roadmap de comunidade
+
+Imediato — Agosto 2026
+
+- Lançamento no GitHub
+- Publicações em redes sociais
+- Newsletter mensal
+- Comunidade Discord
+
+Curto prazo — Setembro a outubro de 2026
+
+- Primeiros contribuidores
+- Issues abertas para a comunidade
+- Revisão de Pull Requests
+- Programa de mentoria
+
+Médio prazo — Novembro a dezembro de 2026
+
+- Primeira conferência CATY
+- Hackathon online
+- Programa de bug bounty
+- Programa de beta testers
+
+Longo prazo — 2027
+
+- CATY Summit anual
+- Certificação CATY Developer
+- Job board para desenvolvedores
+- Empresas utilizando CATY
+
+Segurança e compliance
+
+v4.0
+
+- Auditoria de segurança e pentest
+- Verificação de requisitos OWASP
+- Acompanhamento de CVEs
+- Política de segurança
+
+v5.0
+
+- Certificação de segurança
+- Criptografia resistente a ataques quânticos
+- Verificação formal
+- Execução em modo seguro
+
+Métricas de sucesso propostas
+
+Versão| GitHub stars| Commits| Issues resolvidas| Contribuidores
+v4.0| 1.000+| 500+| 100+| 10+
+v5.0| 10.000+| 5.000+| 1.000+| 100+
+v7.0| 100.000+| 50.000+| 10.000+| 1.000+
+
+As métricas são objetivos aspiracionais, não garantias.
+
+Funding e modelo de negócio
+
+Princípios propostos
+
+- Open source first
+- Modelo freemium para IDEs e serviços em nuvem
+- Suporte profissional pago
+- Cursos certificados
+
+Possíveis fontes de financiamento
+
+- Patrocínios de empresas de tecnologia
+- Cursos pagos
+- Consultoria especializada
+- Hospedagem premium de IDE
+
+Educação
+
+CATY Fundamentals
+
+- 10 módulos
+- 50 horas de conteúdo
+- 50 exercícios
+- Certificado final
+
+CATY Advanced
+
+- Otimização de desempenho
+- Compilação nativa
+- Integração com IA
+- Interpretadores personalizados
+
+Milestones
+
+2026
+
+- Agosto: lançamento da v3.0.4
+- Setembro: meta de 1.000 stars
+- Outubro: beta da v4.0
+- Novembro: versão estável da v4.0
+- Dezembro: meta de 10.000 stars
+
+2027
+
+- Janeiro: beta da v5.0 — Quantum
+- Fevereiro: primeira conferência
+- Março: versão estável da v5.0
+- Junho: beta da v6.0 — IA
+- Setembro: alpha da v7.0 — Singularidade
+- Dezembro: meta de 100.000 stars
+
+2028
+
+- Versão estável da v7.0
+- CATY adotada por grandes empresas
+- Linguagem consolidada na comunidade
+
+Como contribuir agora
+
+Desenvolvimento
+
+git clone https://github.com/purple-devzinho/Caty.git
+cd Caty
+python caty_core.py examples/hello_world.caty
+
+Reportar bugs
+
+1. Abra uma issue no repositório.
+2. Descreva o problema.
+3. Inclua um exemplo de código que reproduza o erro.
+
+Sugerir funcionalidades
+
+- Participe das Discussions.
+- Proponha ideias para o roadmap.
+- Envie um Pull Request com um protótipo.
+
+Documentação
+
+- Melhore a documentação.
+- Traduza materiais para outros idiomas.
+- Crie tutoriais.
+
+Contato e suporte
+
+- GitHub Issues: "https://github.com/purple-devzinho/Caty/issues" (https://github.com/purple-devzinho/Caty/issues)
+- Discord: link a ser adicionado
+- E-mail: shell.dev.neon@gmail.com
+- Twitter: @shelldevneon
+
+Visão final
+
+CATY não é apenas uma linguagem. É um manifesto.
+
+Um manifesto de que a programação deve desafiar, de que o código pode evoluir e de que sistemas podem simular comportamentos cada vez mais complexos.
+
+Cada versão representa uma etapa dessa visão.
+
+De v3.0.4 para a Singularidade.
+
+Bem-vindo à jornada.
+
+© 2026 Vilar Albuquerque
+
+«“O ápice absoluto. Fusão em pura essência quântica.”»
