@@ -1,0 +1,97 @@
+CATY — A Forja da Singularidade
+
+CATY é uma linguagem experimental criada por Vilar Albuquerque. Sua proposta combina uma sintaxe própria, comandos representados por glifos e uma arquitetura que poderá evoluir para novos recursos.
+
+“A CATY não é apenas uma linguagem. É um manifesto.”
+
+Estado do projeto
+
+Versão: v3.0.4
+Status: Interpretador básico em Python
+
+O interpretador atual oferece atribuição de variáveis, saída e entrada de dados, uma condicional simples e comandos de controle. Recursos como compilação nativa, loops, arrays, criptografia e integração com IA fazem parte do planejamento e não devem ser considerados implementados até estarem disponíveis e testados no código.
+
+Requisitos
+
+Python 3.7 ou superior
+
+Git (opcional, para clonar o repositório)
+
+Instalação
+
+Clone o repositório:
+
+git clone https://github.com/purple-devzinho/Caty.git cd Caty 
+
+Executar um programa
+
+Salve um programa em um arquivo com extensão .caty. Depois, execute:
+
+python caty_core.py examples/hello_world.caty 
+
+Para executar seu próprio arquivo:
+
+python caty_core.py meu_programa.caty 
+
+Primeiro programa
+
+Crie um arquivo chamado meu_programa.caty:
+
+⚛️ nome = "CATY" 🌊 "Olá, " 🌊 nome 🌊 "! Bem-vindo à CATY!" 
+
+Execute:
+
+python caty_core.py meu_programa.caty 
+
+Saída esperada:
+
+Olá, CATY ! Bem-vindo à CATY! 
+
+O interpretador atual imprime cada comando 🌊 separadamente; concatenação de strings ainda não está implementada.
+
+Comandos disponíveis no interpretador atual
+
+GlifoUsoFunção⚛️⚛️ nome = "CATY"Cria ou atualiza uma variável🌊🌊 nomeExibe um valor📡📡 nome = "Digite algo:"Solicita uma entrada🧬🧬 nome == "CATY" ⟐ 🌊 "Encontrado"Executa uma ação se a condição for verdadeira😂😂Exibe a mensagem de humor do Simeão💀💀Encerra o processo 
+
+A sintaxe aceita pelo interpretador pode ser mais limitada que os exemplos conceituais apresentados na documentação. Consulte o código e teste os programas antes de utilizá-los.
+
+Estrutura do projeto
+
+Caty/ ├── caty_core.py ├── Caty library.py ├── README.md ├── ROADMAP.md ├── GUIA_DOWNLOAD.md ├── examples/ └── docs/ 
+
+A estrutura acima é ilustrativa. Ajuste os nomes e as pastas para corresponder aos arquivos realmente presentes no repositório.
+
+Roadmap
+
+O desenvolvimento planejado inclui:
+
+v4.0: compilação e ferramentas de desenvolvimento
+
+v5.0: experimentos de simulação quântica
+
+v6.0: integração com IA e aprendizado de máquina
+
+v7.0: pesquisa em sistemas adaptativos e simulação de comportamento emergente
+
+Consulte ROADMAP.md para acompanhar o planejamento. Os itens do roadmap não representam funcionalidades já disponíveis.
+
+Contribuições
+
+Contribuições, sugestões e relatos de problemas podem ser enviados pela área de Issues do repositório:
+
+https://github.com/purple-devzinho/Caty/issues
+
+Antes de contribuir, confira os termos de licença e as regras de contribuição publicados no projeto.
+
+Licença
+
+O projeto declara utilizar a Licença CATY v1.0. Consulte o arquivo de licença incluído no repositório para conhecer os termos aplicáveis.
+
+Autor
+
+Vilar Albuquerque
+GitHub: @purple-devzinho
+
+© 2026 Vilar Albuquerque.
+
+CATY — Forjando a Consciência do Silício.
