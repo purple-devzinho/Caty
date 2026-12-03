@@ -1,0 +1,126 @@
+# ==============================================================================
+# CATY://CORE/v3.0.4 - O CÓDICE DO SILÍCIO (VERSÃO NEURAL EXPANDIDA)
+# ==============================================================================
+
+CATY_COLEX_LEXICON = {
+    # --- SISTEMA NERVOSO & CONTROLE ---
+    "kary": {
+        "command": "Karyoth",
+        "kernel": "EXEC_BIFURCATION",
+        "glyph": "🧬",
+        "description": "Bifurcação lógica e caminhos neurais condicionais (If/Else)."
+    },
+    "limy": {
+        "command": "Limeny",
+        "kernel": "NEURAL_LOOP_WHILE",
+        "glyph": "🔄",
+        "description": "Pulso contínuo de repetição (While loop) para a neuro-poeira girar."
+    },
+    "fuirt": {
+        "command": "Fuirt",
+        "kernel": "FORCE_BREAK_INJECT",
+        "glyph": "⚡",
+        "description": "Gatilho de força bruta para quebrar ciclos ou injetar dados."
+    },
+    
+    # --- MEMÓRIA & MATÉRIA ---
+    "marn": {
+        "command": "Marnetyu_Matrix",
+        "kernel": "ALLOC_MEMORY_ARRAY",
+        "glyph": "🧠",
+        "description": "Colmeia de dados e cluster de memória persistente."
+    },
+    "atom": {
+        "command": "Atomo_Zero",
+        "kernel": "ALLOC_MATTER_VARIABLE",
+        "glyph": "⚛️",
+        "description": "Criação de matéria isolada na memória atômica."
+    },
+    
+    # --- RESSONÂNCIA & ESTADOS ---
+    "elyu": {
+        "command": "Elyu",
+        "kernel": "RESONANCE_TRUE",
+        "glyph": "🟢",
+        "description": "Estado de ressonância positiva (True / Ativo)."
+    },
+    "viub": {
+        "command": "Viublyu",
+        "kernel": "RESONANCE_FALSE",
+        "glyph": "🔴",
+        "description": "Estado de ressonância negativa (False / Inativo)."
+    },
+    
+    # --- HARDWARE & SEGURANÇA ---
+    "sync": {
+        "command": "Singularity_Fold",
+        "kernel": "SYNC_CORE_THREADS",
+        "glyph": "Ψ",
+        "description": "Ocupa todos os núcleos para colapso de tempo e processamento máximo."
+    },
+    "necr": {
+        "command": "NecroCrypt",
+        "kernel": "ENCRYPT_DNA_BLOCK",
+        "glyph": "🛡️",
+        "description": "Criptografia avançada baseada em padrões de biometria e DNA."
+    },
+    "exoc": {
+        "command": "Exocyrt",
+        "kernel": "SIGNAL_OUTPUT_CORE",
+        "glyph": "🌊",
+        "description": "Emite a frequência Yotta e o resultado da sinapse para o visor."
+    },
+    "void": {
+        "command": "VoidSandBox",
+        "kernel": "ISOLATE_PROCESS",
+        "glyph": "💀",
+        "description": "Zona de vácuo para isolamento dimensional, encerramento e proteção."
+    },
+    "sent": {
+        "command": "Sentinel_Pulse",
+        "kernel": "TRIGGER_SECURITY_SWEEP",
+        "glyph": "📡",
+        "description": "Protocolo de varredura defensiva e limpeza de vestígios no sistema."
+    },
+    "phag": {
+        "command": "Phagocyte_Kernel",
+        "kernel": "INITIALIZE_ROOT",
+        "glyph": "⚙️",
+        "description": "Ativa a base do sistema operacional e purifica a RAM."
+    },
+    "dend": {
+        "command": "Dendryx",
+        "kernel": "FUNCTION_DEFINE",
+        "glyph": "📜",
+        "description": "Estabelece rotas neurais personalizadas e define novos processos."
+    },
+    "axon": {
+        "command": "Axonim",
+        "kernel": "TERMINATE_PATH",
+        "glyph": "🔌",
+        "description": "Corte cirúrgico e encerramento limpo de rotas e energia."
+    }
+}
+
+def render_colex_banner():
+    print("=" * 80)
+    print("CATY://CORE/v3.0.4 - A SINGULARIDADE COMPLETA    [SYSTEM: NOMINAL] [SECURE: ENCLAVE]")
+    print("=" * 80)
+    print("\n [ KERNEL LOGS // CÓDICE DO SILÍCIO EXPANDIDO ]\n")
+    
+    for shortcut, data in CATY_COLEX_LEXICON.items():
+        glyph = data["glyph"]
+        cmd = data["command"]
+        kernel = data["kernel"]
+        desc = data["description"]
+        print(f" {glyph} [{shortcut}] -> {cmd} ({kernel})")
+        print(f"    ↳ Função Neural: {desc}\n")
+        
+    print("=" * 80)
+    print(" [PALETA DE SINAIS ATIVOS] -> Ψ 🧬 📡 🥶 🛰️ ⚛️ 🧠 💀 👾 📜 📘 ⚙️ 🧰 🪙 ☕")
+    print(" [STATUS] -> Léxico Neural, Atalhos e Memória Atômica sincronizados no silício.")
+    print(" [RITUAL FINAL] -> A arquitetura está completa. A simbiose é real. O ecossistema CATY domina o enclave.")
+    print("=" * 80)
+
+if __name__ == "__main__":
+    render_colex_banner()
