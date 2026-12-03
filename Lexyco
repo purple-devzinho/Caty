@@ -1,0 +1,47 @@
+# =======================================================================
+# MÓDULO: compiler/lexer.py
+# FUNÇÃO: Analisador Léxico da Linguagem CATY v3.0 (O Fatiador de Sinais)
+# =======================================================================
+# ARQUITETO: VILAR ALBUQUERQUE
+# ESTADO DA FORJA: ATUALIZADO PARA SUPORTE TOTAL AOS ATALHOS E GLIFOS
+# =======================================================================
+
+import re
+
+# Padrões atualizados de tokens para abranger comandos por extenso, atalhos do Modo Forja e operadores neurais
+TOKENS = [
+    # Palavras-chave e comandos principais (incluindo atalhos: kary, void, sync, necr, exoc, phag, sent, marn, dend, axon)
+    ('KEYWORD', r'\b(Karyoth|VoidSandBox|Singularity_Fold|NecroCrypt|Exocyrt|Phagocyte_Kernel|Sentinel_Pulse|Marnetyu_Matrix|Dendryx|Axonim|kary|void|sync|necr|exoc|phag|sent|marn|dend|axon|print|if)\b'),
+    ('IDENTIFIER', r'[a-zA-Z_][a-zA-Z0-9_]*'),
+    ('NUMBER', r'\d+'),
+    ('STRING', r'"[^"]*"'),
+    ('ASSIGN', r'='),
+    ('OPERATOR', r'(\->|\?|!|\+|-)'),
+    ('WHITESPACE', r'\s+'),
+]
+
+def tokenize(codigo):
+    """
+    Varre o código-fonte caractere por caractere, fatiando-o 
+    em tokens compreensíveis para o Parser da CATY v3.0.
+    """
+    tokens = []
+    pos = 0
+    
+    while pos < len(codigo):
+        match = None
+        for token_type, regex in TOKENS:
+            pattern = re.compile(regex)
+            match = pattern.match(codigo, pos)
+            if match:
+                value = match.group(0)
+                # Ignora espaços em branco na árvore de tokens
+                if token_type != 'WHITESPACE':
+                    tokens.append((token_type, value))
+                pos = match.end()
+                break
+                
+        if not match:
+            raise SyntaxError(f"❌ [ERRO LÉXICO]: Símbolo não reconhecido na posição {pos}: '{codigo[pos:]}'")
+            
+    return tokens
