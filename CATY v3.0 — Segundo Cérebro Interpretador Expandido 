@@ -1,0 +1,418 @@
+#!/usr/bin/env python3
+
+=======================================================================
+
+MÓDULO: caty_core.py
+
+FUNÇÃO: O Cérebro Interpretador da Linguagem CATY v3.0 (COMPLETO)
+
+ARQUITETURA: Simbiose Neural & Memória Atômica (⚛️)
+
+ARQUITETO: VILAR ALBUQUERQUE
+
+ESTADO DA FORJA: INTÉRPRETE COMPLETO — TODOS OS ORGANISMOS ATIVOS
+
+=======================================================================
+
+import sys
+import re
+import hashlib
+import base64
+
+=====================================================================
+
+NECROCRYPT — Criptografia real baseada em hash + base64
+
+=====================================================================
+
+def necrocrypt_encrypt(texto, chave="VILAR_ALBUQUERQUE"):
+chave_hash = hashlib.sha256(chave.encode()).digest()
+resultado = []
+for i, c in enumerate(texto.encode()):
+resultado.append(c ^ chave_hash[i % len(chave_hash)])
+return base64.b64encode(bytes(resultado)).decode()
+
+def necrocrypt_decrypt(cifrado, chave="VILAR_ALBUQUERQUE"):
+try:
+dados = base64.b64decode(cifrado.encode())
+chave_hash = hashlib.sha256(chave.encode()).digest()
+resultado = []
+for i, c in enumerate(dados):
+resultado.append(c ^ chave_hash[i % len(chave_hash)])
+return bytes(resultado).decode()
+except Exception:
+return "[NecroCrypt: falha na decifragem]"
+
+=====================================================================
+
+EXPANSOR DE ATALHOS DO MODO FORJA
+
+=====================================================================
+
+ATALHOS = {
+r'\bkary\b':  'Karyoth',
+r'\blimy\b':  'Limeny',
+r'\bfuirt\b': 'Fuirt',
+r'\bmarn\b':  'Marnetyu_Matrix',
+r'\batom\b':  '⚛️',
+r'\belyu\b':  'Elyu',
+r'\bviub\b':  'Viublyu',
+r'\bsync\b':  'Singularity_Fold',
+r'\bnecr\b':  'NecroCrypt',
+r'\bexoc\b':  'Exocyrt',
+r'\bvoid\b':  'VoidSandBox',
+r'\bsent\b':  'Sentinel_Pulse',
+r'\bphag\b':  'Phagocyte_Kernel',
+r'\bdend\b':  'Dendryx',
+r'\baxon\b':  'Axonim',
+}
+
+def expandir_atalhos(linha):
+for padrao, expansao in ATALHOS.items():
+linha = re.sub(padrao, expansao, linha)
+return linha
+
+=====================================================================
+
+TOKENIZADOR DE BLOCOS — divide o código em unidades lógicas
+
+=====================================================================
+
+def tokenizar_blocos(linhas):
+"""
+Agrupa linhas em blocos delimitados por { }.
+Retorna lista de (tipo, conteudo) onde tipo pode ser
+'linha' ou 'bloco'.
+"""
+resultado = []
+i = 0
+while i < len(linhas):
+linha = expandir_atalhos(linhas[i].strip())
+if not linha or linha.startswith('#') or linha.startswith('🛡️') \
+or linha.startswith('⫷') or linha.startswith('⫸'):
+i += 1
+continue
+
+# Verifica se a linha abre um bloco com {  
+    if '{' in linha:  
+        cabecalho = linha[:linha.index('{')].strip()  
+        corpo_inline = linha[linha.index('{')+1:]  
+        # Coleta linhas até fechar }  
+        bloco_linhas = []  
+        if '}' in corpo_inline:  
+            bloco_linhas = [corpo_inline[:corpo_inline.index('}')].strip()]  
+        else:  
+            if corpo_inline.strip():  
+                bloco_linhas.append(corpo_inline.strip())  
+            i += 1  
+            profundidade = 1  
+            while i < len(linhas) and profundidade > 0:  
+                l = expandir_atalhos(linhas[i].strip())  
+                if '{' in l:  
+                    profundidade += 1  
+                if '}' in l:  
+                    profundidade -= 1  
+                    if profundidade == 0:  
+                        resto = l[:l.rindex('}')].strip()  
+                        if resto:  
+                            bloco_linhas.append(resto)  
+                        break  
+                if profundidade > 0 and l:  
+                    bloco_linhas.append(l)  
+                i += 1  
+        resultado.append(('bloco', cabecalho, bloco_linhas))  
+    else:  
+        resultado.append(('linha', linha))  
+    i += 1  
+return resultado
+
+=====================================================================
+
+INTÉRPRETE PRINCIPAL
+
+=====================================================================
+
+class CatyInterpreter:
+def init(self):
+self.memoria = {}       # Memória Atômica (⚛️)
+self.funcoes = {}       # Registro de Dendryx (funções)
+self._break_flag = False
+
+# -----------------------------------------------------------------  
+def resolver_valor(self, valor):  
+    valor = valor.strip()  
+    # String literal  
+    if (valor.startswith('"') and valor.endswith('"')) or \  
+       (valor.startswith("'") and valor.endswith("'")):  
+        return valor[1:-1]  
+    # Elyu / Viublyu  
+    if valor in ('Elyu', 'elyu', 'true', 'True'):  
+        return True  
+    if valor in ('Viublyu', 'viub', 'false', 'False'):  
+        return False  
+    # Variável  
+    if valor in self.memoria:  
+        return self.memoria[valor]  
+    # Expressão numérica/variável substituída  
+    try:  
+        expressao = valor  
+        for var in sorted(self.memoria.keys(), key=len, reverse=True):  
+            expressao = expressao.replace(var, repr(self.memoria[var]))  
+        return eval(expressao)  
+    except Exception:  
+        return valor  
+
+# -----------------------------------------------------------------  
+def executar_linha(self, linha):  
+    """Executa uma única linha de código CATY."""  
+
+    if self._break_flag:  
+        return  
+
+    linha = expandir_atalhos(linha.strip())  
+
+    if not linha or linha.startswith('#') or linha.startswith('🛡️') \  
+            or linha.startswith('⫷') or linha.startswith('⫸'):  
+        return  
+
+    # ⚛️ Atribuição de variável  
+    if linha.startswith('⚛️'):  
+        match = re.match(r'⚛️\s*([a-zA-Z0-9_]+)\s*=\s*(.*)', linha)  
+        if match:  
+            nome = match.group(1)  
+            self.memoria[nome] = self.resolver_valor(match.group(2))  
+        return  
+
+    # 🌊 / Exocyrt — Output  
+    if linha.startswith('🌊') or linha.startswith('Exocyrt'):  
+        conteudo = re.sub(r'^(🌊|Exocyrt)\s*', '', linha)  
+        print(self.resolver_valor(conteudo))  
+        return  
+
+    # 📡 / Sentinel_Pulse como Input  
+    if linha.startswith('📡'):  
+        match = re.match(r'📡\s*([a-zA-Z0-9_]+)\s*=\s*"(.*)"', linha)  
+        if match:  
+            self.memoria[match.group(1)] = input(f"📡 {match.group(2)} ")  
+        return  
+
+    # Phagocyte_Kernel — init  
+    if linha.startswith('Phagocyte_Kernel'):  
+        print("⚙️  [Phagocyte_Kernel]: Núcleo CATY inicializado. Sistema acordado.")  
+        return  
+
+    # Singularity_Fold — sync  
+    if linha.startswith('Singularity_Fold'):  
+        print("Ψ  [Singularity_Fold]: Todos os núcleos sincronizados. Colapso quântico ativo.")  
+        return  
+
+    # Sentinel_Pulse — varredura  
+    if linha.startswith('Sentinel_Pulse'):  
+        print("📡 [Sentinel_Pulse]: Varredura concluída. Nenhuma ameaça detectada.")  
+        return  
+
+    # NecroCrypt — encrypt/decrypt  
+    if linha.startswith('NecroCrypt'):  
+        match_enc = re.match(r'NecroCrypt\s+encrypt\s+([a-zA-Z0-9_]+)\s*=\s*(.*)', linha)  
+        match_dec = re.match(r'NecroCrypt\s+decrypt\s+([a-zA-Z0-9_]+)\s*=\s*(.*)', linha)  
+        if match_enc:  
+            nome = match_enc.group(1)  
+            val = str(self.resolver_valor(match_enc.group(2)))  
+            self.memoria[nome] = necrocrypt_encrypt(val)  
+            print(f"🛡️  [NecroCrypt]: '{nome}' cifrado com sucesso.")  
+        elif match_dec:  
+            nome = match_dec.group(1)  
+            val = str(self.resolver_valor(match_dec.group(2)))  
+            self.memoria[nome] = necrocrypt_decrypt(val)  
+            print(f"🛡️  [NecroCrypt]: '{nome}' decifrado com sucesso.")  
+        else:  
+            print("🛡️  [NecroCrypt]: Blindagem ativa. Use: NecroCrypt encrypt/decrypt var = valor")  
+        return  
+
+    # Fuirt — break  
+    if linha.startswith('Fuirt'):  
+        self._break_flag = True  
+        return  
+
+    # Axonim — return/exit de bloco  
+    if linha.startswith('Axonim'):  
+        match = re.match(r'Axonim\s*(.*)', linha)  
+        val = self.resolver_valor(match.group(1)) if match and match.group(1) else None  
+        self._break_flag = True  
+        if val is not None:  
+            self.memoria['__retorno__'] = val  
+        return  
+
+    # VoidSandBox — encerra  
+    if linha.startswith('VoidSandBox'):  
+        print("💀 [VoidSandBox]: Processo isolado e encerrado.")  
+        sys.exit(0)  
+
+    # 😂 Humor do Simeão  
+    if linha.startswith('😂'):  
+        print("💀 [SIMEÃO]: KKKKKKKK O PACTO TÁ VIVO!")  
+        return  
+
+    # Chamada de função Dendryx  
+    match_call = re.match(r'([a-zA-Z_][a-zA-Z0-9_]*)\s*(.*)', linha)  
+    if match_call:  
+        nome_func = match_call.group(1)  
+        args_str = match_call.group(2).strip()  
+        if nome_func in self.funcoes:  
+            args_vals = [self.resolver_valor(a.strip()) for a in args_str.split(',') if a.strip()]  
+            params, corpo = self.funcoes[nome_func]  
+            escopo_anterior = dict(self.memoria)  
+            for p, v in zip(params, args_vals):  
+                self.memoria[p] = v  
+            self._break_flag = False  
+            self.executar_linhas(corpo)  
+            retorno = self.memoria.get('__retorno__')  
+            self.memoria = escopo_anterior  
+            if retorno is not None:  
+                self.memoria['__retorno__'] = retorno  
+            self._break_flag = False  
+            return  
+
+    # Atribuição simples: var = valor  
+    match_assign = re.match(r'([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.*)', linha)  
+    if match_assign:  
+        nome = match_assign.group(1)  
+        self.memoria[nome] = self.resolver_valor(match_assign.group(2))  
+        return  
+
+    print(f"⚠️  [CATY]: Instrução não reconhecida → '{linha}'")  
+
+# -----------------------------------------------------------------  
+def executar_bloco(self, cabecalho, corpo_linhas):  
+    """Executa um bloco delimitado por { }."""  
+
+    if self._break_flag:  
+        return  
+
+    # Dendryx — definição de função  
+    match_dend = re.match(r'Dendryx\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*(.*)', cabecalho)  
+    if match_dend:  
+        nome = match_dend.group(1)  
+        params = [p.strip() for p in match_dend.group(2).split(',') if p.strip()]  
+        self.funcoes[nome] = (params, corpo_linhas)  
+        return  
+
+    # Karyoth — condicional (if / else)  
+    match_kary = re.match(r'Karyoth\s+(.*)', cabecalho)  
+    if match_kary:  
+        condicao_str = match_kary.group(1).strip()  
+        resultado = self._avaliar_condicao(condicao_str)  
+        if resultado:  
+            self.executar_linhas(corpo_linhas)  
+        return  
+
+    # Karyoth ... Nao — else (bloco alternativo)  
+    match_nao = re.match(r'Nao\s*', cabecalho)  
+    if match_nao:  
+        # Executado pelo contexto do Karyoth acima — não alcança aqui normalmente  
+        self.executar_linhas(corpo_linhas)  
+        return  
+
+    # Limeny — while loop  
+    match_limy = re.match(r'Limeny\s+(.*)', cabecalho)  
+    if match_limy:  
+        condicao_str = match_limy.group(1).strip()  
+        while self._avaliar_condicao(condicao_str):  
+            self._break_flag = False  
+            self.executar_linhas(corpo_linhas)  
+            if self._break_flag:  
+                break  
+        self._break_flag = False  
+        return  
+
+    # Marnetyu_Matrix — declaração de lista  
+    match_marn = re.match(r'Marnetyu_Matrix\s+([a-zA-Z_][a-zA-Z0-9_]*)', cabecalho)  
+    if match_marn:  
+        nome = match_marn.group(1)  
+        self.memoria[nome] = [self.resolver_valor(l) for l in corpo_linhas if l.strip()]  
+        return  
+
+    # Fallback — tenta executar cabeçalho como linha normal  
+    self.executar_linha(cabecalho)  
+    self.executar_linhas(corpo_linhas)  
+
+# -----------------------------------------------------------------  
+def _avaliar_condicao(self, condicao_str):  
+    """Avalia condição lógica da CATY."""  
+    # Suporte a operadores: ==, !=, >, <, >=, <=  
+    for op in ('!=', '==', '>=', '<=', '>', '<'):  
+        if op in condicao_str:  
+            esq, dir_ = condicao_str.split(op, 1)  
+            v_esq = self.resolver_valor(esq.strip())  
+            v_dir = self.resolver_valor(dir_.strip())  
+            ops = {  
+                '==': lambda a, b: str(a) == str(b),  
+                '!=': lambda a, b: str(a) != str(b),  
+                '>':  lambda a, b: float(a) > float(b),  
+                '<':  lambda a, b: float(a) < float(b),  
+                '>=': lambda a, b: float(a) >= float(b),  
+                '<=': lambda a, b: float(a) <= float(b),  
+            }  
+            try:  
+                return ops[op](v_esq, v_dir)  
+            except Exception:  
+                return False  
+    # Valor booleano direto  
+    val = self.resolver_valor(condicao_str)  
+    return bool(val)  
+
+# -----------------------------------------------------------------  
+def executar_linhas(self, linhas_raw):  
+    """Executa uma lista de strings de código."""  
+    tokens = tokenizar_blocos(linhas_raw)  
+    i = 0  
+    while i < len(tokens):  
+        if self._break_flag:  
+            break  
+        tok = tokens[i]  
+        if tok[0] == 'linha':  
+            self.executar_linha(tok[1])  
+        elif tok[0] == 'bloco':  
+            cabecalho, corpo = tok[1], tok[2]  
+            # Verifica se o próximo bloco é 'Nao' (else)  
+            if 'Karyoth' in cabecalho:  
+                condicao_str = re.sub(r'^Karyoth\s*', '', cabecalho).strip()  
+                resultado = self._avaliar_condicao(condicao_str)  
+                if resultado:  
+                    self.executar_linhas(corpo)  
+                else:  
+                    # Pula pra ver se tem bloco Nao  
+                    if i + 1 < len(tokens) and tokens[i+1][0] == 'bloco' \  
+                            and tokens[i+1][1].strip().startswith('Nao'):  
+                        i += 1  
+                        self.executar_linhas(tokens[i][2])  
+            else:  
+                self.executar_bloco(cabecalho, corpo)  
+        i += 1  
+
+# -----------------------------------------------------------------  
+def executar(self, codigo):  
+    """Ponto de entrada — recebe o código-fonte completo como string."""  
+    linhas = codigo.split('\n')  
+    self.executar_linhas(linhas)
+
+=====================================================================
+
+ENTRY POINT
+
+=====================================================================
+
+if name == "main":
+if len(sys.argv) < 2:
+print("Uso: python Cérebro.txt <arquivo.caty>")
+sys.exit(1)
+
+arquivo_alvo = sys.argv[1]  
+try:  
+    with open(arquivo_alvo, 'r', encoding='utf-8') as f:  
+        codigo_fonte = f.read()  
+    motor = CatyInterpreter()  
+    motor.executar(codigo_fonte)  
+except FileNotFoundError:  
+    print(f"❌ [ERRO CRÍTICO]: Arquivo '{arquivo_alvo}' não encontrado no setor de memória.")  
+    sys.exit(1) qual ee esse
