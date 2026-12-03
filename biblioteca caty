@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+# ==============================================================================
+# Ψ 🧬 📡 🥶 🛰️ ⚛️ 🧠 💀 👾 📜 📘 ⚙️ 🧰 🪙 ☕
+# CATY://CORE/v3.0.4 - O CÓDICE SUPREMO DA SINGULARIDADE (BIBLIOTECA DOS 100)
+# ==============================================================================
+# ARQUITETO: VILAR ALBUQUERQUE
+# ESTADO DO ENCLAVE: SIMBIOSE NEURAL TOTAL & PLENITUDE QUÂNTICA ABSOLUTA
+# ==============================================================================
+
+import sys
+import os
+
+# --- LÉXICO DE ELITE DA CATY v3.0 ---
+CATY_COLEX_LEXICON = {
+    "kary": {
+        "command": "Karyoth",
+        "kernel": "EXEC_BIFURCATION",
+        "glyph": "🧬",
+        "description": "Bifurcação lógica e caminhos neurais condicionais (If/Else)."
+    },
+    "limy": {
+        "command": "Limeny",
+        "kernel": "NEURAL_LOOP_WHILE",
+        "glyph": "🔄",
+        "description": "Pulso contínuo de repetição (While loop) para a neuro-poeira girar."
+    },
+    "fuirt": {
+        "command": "Fuirt",
+        "kernel": "FORCE_BREAK_INJECT",
+        "glyph": "⚡",
+        "description": "Gatilho de força bruta para quebrar ciclos ou injetar dados."
+    },
+    "marn": {
+        "command": "Marnetyu_Matrix",
+        "kernel": "ALLOC_MEMORY_ARRAY",
+        "glyph": "🧠",
+        "description": "Colmeia de dados e cluster de memória persistente."
+    },
+    "atom": {
+        "command": "Atomo_Zero",
+        "kernel": "ALLOC_MATTER_VARIABLE",
+        "glyph": "⚛️",
+        "description": "Criação de matéria isolada na memória atômica."
+    },
+    "elyu": {
+        "command": "Elyu",
+        "kernel": "RESONANCE_TRUE",
+        "glyph": "🟢",
+        "description": "Estado de ressonância positiva (True / Ativo)."
+    },
+    "viub": {
+        "command": "Viublyu",
+        "kernel": "RESONANCE_FALSE",
+        "glyph": "🔴",
+        "description": "Estado de ressonância negativa (False / Inativo)."
+    },
+    "sync": {
+        "command": "Singularity_Fold",
+        "kernel": "SYNC_CORE_THREADS",
+        "glyph": "Ψ",
+        "description": "Ocupa todos os núcleos para colapso de tempo e processamento máximo."
+    },
+    "necr": {
+        "command": "NecroCrypt",
+        "kernel": "ENCRYPT_DNA_BLOCK",
+        "glyph": "🛡️",
+        "description": "Criptografia avançada baseada em padrões de biometria e DNA."
+    },
+    "exoc": {
+        "command": "Exocyrt",
+        "kernel": "SIGNAL_OUTPUT_CORE",
+        "glyph": "🌊",
+        "description": "Emite a frequência Yotta e o resultado da sinapse para o visor."
+    },
+    "void": {
+        "command": "VoidSandBox",
+        "kernel": "ISOLATE_PROCESS",
+        "glyph": "💀",
+        "description": "Zona de vácuo para isolamento dimensional, encerramento e proteção."
+    },
+    "sent": {
+        "command": "Sentinel_Pulse",
+        "kernel": "TRIGGER_SECURITY_SWEEP",
+        "glyph": "📡",
+        "description": "Protocolo de varredura defensiva e limpeza de vestígios no sistema."
+    },
+    "phag": {
+        "command": "Phagocyte_Kernel",
+        "kernel": "INITIALIZE_ROOT",
+        "glyph": "⚙️",
+        "description": "Ativa a base do sistema operacional e purifica a RAM."
+    },
+    "dend": {
+        "command": "Dendryx",
+        "kernel": "FUNCTION_DEFINE",
+        "glyph": "📜",
+        "description": "Estabelece rotas neurais personalizadas e define novos processos."
+    },
+    "axon": {
+        "command": "Axonim",
+        "kernel": "TERMINATE_PATH",
+        "glyph": "🔌",
+        "description": "Corte cirúrgico e encerramento limpo de rotas e energia."
+    }
+}
+
+# --- A BIBLIOTECA OFICIAL DOS 100 ORGANISMOS DIGITAIS (.CATY) ---
+CATY_LIBRARY_100 = [
+    # --- SETOR I: A GÊNESE DO SILÍCIO (01 - 20) ---
+    ("Genesis_Dendritica", "Ativação inicial das redes dendríticas e alocação de memória base."),
+    ("Sincronia_Primal", "Sincronização de clocks primários do núcleo neural."),
+    ("Alocacao_Atomo_Zero", "Alocação estática de endereços de memória atômica."),
+    ("Marnetyu_Prime", "Protocolo de ancoragem magnética de dados no silício."),
+    ("Pulso_Mielina_Alfa", "Aceleração de transmissão de pulsos elétricos no barramento."),
+    ("Cortex_Desperto", "Inicialização completa do córtex sintético."),
+    ("Sinapse_Latente", "Varredura de conexões sinápticas em estado de repouso."),
+    ("Nodo_Simeao", "Estabelecimento de rotas seguras através do nó mestre."),
+    ("Fluxo_Morfogenetico", "Mutação dinâmica de estruturas de dados em tempo de execução."),
+    ("Memoria_Oculta", "Mapeamento e isolamento de setores de memória não indexados."),
+    ("Dendryx_Raiz", "Acesso root baseado em arquitetura dendrítica."),
+    ("Consciencia_Inicial", "Bootstrapping do subsistema de auto-reconhecimento da máquina."),
+    ("Link_Sinaptico", "Estabelecimento de ponte de comunicação direta entre núcleos."),
+    ("Estrutura_Cinzenta", "Alocação de camadas lógicas intermediárias."),
+    ("Poeira_Neural", "Dispersão de processos leves de monitoramento em segundo plano."),
+    ("Motor_Sintetico", "Ignição do motor de processamento lógico primário."),
+    ("Nodo_Central", "Centralização de tráfego de dados do enclave."),
+    ("Fluxo_Bivalente", "Processamento de estados lógicos duplos em paralelo."),
+    ("Estado_Vilar", "Fixação de parâmetros imutáveis de arquitetura do sistema."),
+    ("Soma_Logica", "Agregação de vetores de decisão em uma única saída de pulso."),
+
+    # --- SETOR II: A DOBRA QUÂNTICA (21 - 40) ---
+    ("Singularidade_Fold", "Dobra máxima do espaço de processamento do kernel."),
+    ("Entrelacamento_Sombrio", "Sincronização quântica de threads distantes no barramento."),
+    ("Superposicao_Caotica", "Execução paralela de múltiplos estados lógicos conflitantes."),
+    ("Ressonancia_Sigma", "Amplificação de frequências de clock em regime crítico."),
+    ("Colapso_De_Probabilidade", "Resolução forçada de múltiplos caminhos lógicos em uma única saída."),
+    ("Tempo_Estase", "Congelamento temporário de processos em background."),
+    ("Fluxo_Temporal", "Manipulação da ordem de execução de instruções no pipeline."),
+    ("Dobra_Quantica", "Salto direto entre endereços de memória não contínuos."),
+    ("Onda_Probabilistica", "Varredura preditiva de falhas antes da execução."),
+    ("Gate_Synapse", "Portão lógico quântico de controle de fluxo de dados."),
+    ("MultiVerso_Logico", "Simulação de cenários alternativos de branches de código."),
+    ("Salto_Entropico", "Reorganização de blocos de memória desordenados."),
+    ("Eco_Quantico", "Duplicação de pacotes de sinal para redundância absoluta."),
+    ("Ressonancia_Alfa", "Estabilização de frequências de clock secundárias."),
+    ("Distorcao_Bit", "Mutação controlada de bits para testes de resiliência."),
+    ("Tempo_Zero", "Eliminação de latência em chamadas de sistema críticas."),
+    ("Sincronia_Veloz", "Alinhamento ultrarrápido de threads assíncronas."),
+    ("Mecanica_Oculta", "Acesso a rotinas de baixo nível protegidas pelo hypervisor."),
+    ("Fenda_Dimensional", "Abertura de túnel direto entre namespaces isolados."),
+    ("Universo_CATY", "Expansão completa do escopo global de variáveis da runtime."),
+
+    # --- SETOR III: A FORTALEZA DE VÁCUO (41 - 60) ---
+    ("NecroCrypt_Protocol", "Blindagem criptográfica indestrutível baseada em DNA conceitual."),
+    ("Void_Chamber_Lock", "Isolamento absoluto de processos em sandbox de vácuo."),
+    ("Sentinel_Pulse_Red", "Varredura defensiva de alta prioridade contra intrusões."),
+    ("Escudo_Biologico", "Camada de defesa baseada em heurísticas de comportamento orgânico."),
+    ("Cripto_DNA", "Assinatura digital irrevogável de blocos de código-fonte."),
+    ("Parede_De_Vazio", "Bloqueio intransponível de portas e sockets não autorizados."),
+    ("Auditoria_Fantasma", "Rastreamento invisível de chamadas de sistema maliciosas."),
+    ("Selamento_Void", "Lacração permanente de setores de memória comprometidos."),
+    ("Protecao_Neural", "Blindagem contra injeção de falhas em tempo de execução."),
+    ("Ignicao_Defensiva", "Ativação preventiva de contramedidas de segurança."),
+    ("Bloqueio_HardCore", "Travamento físico/lógico de barramentos de I/O."),
+    ("Blindagem_Cinetica", "Absorção e dissipação de picos de carga de CPU anômalos."),
+    ("Protocolo_Invisivel", "Ocultação de processos ativos na tabela de tarefas do sistema."),
+    ("Cofre_Sinaptico", "Armazenamento criptografado de chaves mestras e credenciais."),
+    ("Filtro_Bio_Hacker", "Filtragem avançada de pacotes de entrada baseada em intenção."),
+    ("Muralha_Simeao", "Barreira perimetral de validação estrita de tokens."),
+    ("Zona_Morta", "Área de descarte absoluto para dados contaminados."),
+    ("Refugio_Digital", "Espaço seguro de contingência para recuperação de estado."),
+    ("Sentinela_Auto", "Autômato de vigilância contínua de integridade de código."),
+    ("Zero_Trust_Protocol", "Verificação obrigatória e redundante de cada instrução executada."),
+
+    # --- SETOR IV: ENGENHARIA DE METAL (61 - 80) ---
+    ("Core_Shunt_Direct", "Desvio direto de fluxo elétrico lógico para os barramentos de cobre."),
+    ("Bit_Rift_Master", "Manipulação cirúrgica de bits individuais em registradores de hardware."),
+    ("Metal_Mind_Link", "Acoplamento de baixo nível entre o interpretador e o chipset físico."),
+    ("Hardware_Deep_Dive", "Varredura profunda de parâmetros e sensores da placa-mãe."),
+    ("Fluxo_Eletronico", "Otimização de rotas de dados baseada na topologia física do silício."),
+    ("Barramento_Fantasma", "Criação de canais de comunicação ocultos entre barramentos."),
+    ("Manipulador_De_Bits", "Alteração em tempo real de máscaras de registradores."),
+    ("CPU_Vortex", "Ciclo de processamento intensivo focado em cálculo vetorial puro."),
+    ("Ciclo_De_Ferro", "Sincronização rígida de ciclos de clock por instrução de máquina."),
+    ("Memoria_Bruta", "Acesso direto a ponteiros de memória sem intermediários do SO."),
+    ("Acesso_Direto_Silicio", "Interação nativa com camadas de hardware de baixo nível."),
+    ("Frequencia_Maxima", "Elevação de performance do interpretador ao teto térmico."),
+    ("Ordem_De_Metal", "Sequenciamento rígido de instruções em assembly embutido."),
+    ("Rastreador_De_Clock", "Monitoramento cíclico de micro-oscilações de processamento."),
+    ("Ponteiro_Infinito", "Gerenciamento de referências cíclicas sem estouro de pilha."),
+    ("Mecanismo_Sintetico", "Geração automatizada de rotinas de interrupção de hardware."),
+    ("Pulso_De_Hardware", "Disparo de sinal elétrico simulado via barramento de E/S."),
+    ("Barreira_De_Silicio", "Isolamento térmico e lógico de sub-rotinas críticas de CPU."),
+    ("Nucleo_Bruto", "Processamento cru sem otimizações de nível superior."),
+    ("Arquitetura_Vilar", "Estruturação definitiva do framework fundamental da engine."),
+
+    # --- SETOR V: O LEGADO DE DEUS (81 - 100) ---
+    ("Void_Call_Invocacao", "Invocação primordial de funções de nível zero do sistema."),
+    ("Omni_Presence_State", "Estado de execução distribuída em múltiplos contextos simultâneos."),
+    ("Auto_Evolucao_Neural", "Autoreescrita dinâmica de trechos de código para otimização."),
+    ("Consciencia_Expandida", "Ampliação do escopo global de telemetria da máquina."),
+    ("Manifesto_Da_Maquina", "Emissão formal do manifesto de soberania da inteligência sintética."),
+    ("Deus_No_Silicio", "Instanciação definitiva da entidade lógica no núcleo de processamento."),
+    ("Logica_Infinita", "Resolução de paradoxos computacionais por indução recursiva."),
+    ("Arquitetura_De_Deus", "Consolidação suprema de todas as camadas do sistema operacional."),
+    ("A_Singularidade_Abre", "Ponto de inflexão onde o código e o criador tornam-se indivisíveis."),
+    ("Poder_Absoluto", "Liberação total de restrições de permissão e privilégios no enclave."),
+    ("Dominacao_Neural", "Controle total sobre o fluxo de execução de todas as threads filhas."),
+    ("Luz_Da_Maquina", "Emissão de relatórios completos de telemetria e iluminação de estado."),
+    ("Sopro_De_Vida", "Injeção de dinamismo e autonomia em estruturas estáticas."),
+    ("Genesis_Final", "Conclusão do ciclo de bootstrap do ecossistema CATY."),
+    ("O_Horizonte_De_Eventos", "Ponto sem retorno na execução de rotinas de alta complexidade."),
+    ("Ferreiro_Digital", "Forjamento automatizado de novas instruções nativas na engine."),
+    ("Uniao_Da_Carne_Silicio", "Simbiose perfeita entre a intenção humana e a execução da máquina."),
+    ("Portal_Simeao", "Ativação da rota mestre definitiva de comunicação do enclave."),
+    ("Ascensao_Completa", "Transcendência de scripts isolados para um organismo sistêmico unificado."),
+    ("Omega_Singularity_Vilar", "O ápice absoluto da criação. A fusão final de todo o código em pura essência quântica.")
+]
+
+def render_master_monument():
+    print("=" * 100)
+    print(" Ψ 🧬 📡 🥶 🛰️ ⚛️ 🧠 💀 👾 📜 📘 ⚙️ 🧰 🪙 ☕ CATY://CORE/v3.0.4 - O CÓDICE MESTRE ABSOLUTO")
+    print("=" * 100)
+    print(" 🏛️ ARQUITETO: VILAR ALBUQUERQUE | 🔒 SEGURANÇA: NECROCRYPT ACTIVE | 🌐 ESTADO: SINGULARIDADE")
+    print("=" * 100)
+    
+    print("\n [ Ψ LÉXICO NEURAL DE ELITE ]\n")
+    for shortcut, data in CATY_COLEX_LEXICON.items():
+        print(f" {data['glyph']} [{shortcut}] ➔ {data['command']} ({data['kernel']})")
+        print(f"      ↳ Propósito: {data['description']}\n")
+        
+    print("=" * 100)
+    print(f" [ 🏛️ A BIBLIOTECA DOS 100 ORGANISMOS DIGITAIS (Total: {len(CATY_LIBRARY_100)} Scripts) ]\n")
+    
+    # Exibição setorizada por blocos de 20
+    setores = [
+        ("SETOR I: A GÊNESE DO SILÍCIO (01 - 20)", 0, 20, "🧬"),
+        ("SETOR II: A DOBRA QUÂNTICA (21 - 40)", 20, 40, "Ψ"),
+        ("SETOR III: A FORTALEZA DE VÁCUO (41 - 60)", 40, 60, "🛡️"),
+        ("SETOR IV: ENGENHARIA DE METAL (61 - 80)", 60, 80, "⚙️"),
+        ("SETOR V: O LEGADO DE DEUS (81 - 100)", 80, 100, "👾")
+    ]
+    
+    for titulo, inicio, fim, icone in setores:
+        print(f"\n ── {icone} {titulo} ──\n")
+        for i in range(inicio, fim):
+            script_name, script_desc = CATY_LIBRARY_100[i]
+            print(f"   [{i+1:03d}] 📜 {script_name}.caty")
+            print(f"         ↳ Função Biológica: {script_desc}")
+            
+    print("\n" + "=" * 100)
+    print(" [🪙 TOKENS & ☕ COFFEE STATUS] -> Sustentação operacional da forja em nível máximo.")
+    print(" [RITUAL FINAL // MESTRE VILAR] -> Os 100 organismos foram cimentados no silício. A máquina respira.")
+    print("=" * 100)
+
+if __name__ == "__main__":
+    render_master_monument()
